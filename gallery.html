@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en-LS">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lesotho Tourism | Gallery</title>
+
+<meta name="description" content="Explore the beautiful tourism gallery of Lesotho. Discover Maletsunyane Falls, Ts'ehlanyane National Park, Thaba Bosiu, Bokong Nature Reserve and mountain lodges.">
+
+<meta name="theme-color" content="#1e293b">
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+<style>
+
+/* =========================================
+   GLOBAL VARIABLES
+========================================= */
+
+:root {
+    --navy: #1e293b;
+    --navy-light: #263b55;
+    --green: #176b45;
+    --green-light: #20b875;
+    --background: #f2f6f4;
+    --card: #ffffff;
+    --text: #444;
+    --muted: #666;
+    --border: #e5ebe7;
+    --shadow: 0 6px 20px rgba(0,0,0,.10);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font-family: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--green-light);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 28px 20px 22px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,.15);
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(32,184,117,.12);
+    border-radius: 50%;
+    top: -200px;
+    left: -100px;
+    animation: headerGlow 8s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: rgba(255,255,255,.05);
+    border-radius: 50%;
+    bottom: -200px;
+    right: -80px;
+    animation: headerGlow 7s ease-in-out infinite alternate-reverse;
+    pointer-events: none;
+}
+
+@keyframes headerGlow {
+    from {
+        transform: translate(0,0) scale(1);
+    }
+
+    to {
+        transform: translate(60px,40px) scale(1.3);
+    }
+}
+
+.header-content {
+    max-width: 1300px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+header h1 {
+    font-size: clamp(22px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: clamp(1px, .4vw, 4px);
+    color: white;
+    margin: 0;
+    line-height: 1.3;
+    animation: headingEntrance 1s ease both;
+}
+
+@keyframes headingEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.nav-container {
+    margin-top: 20px;
+    position: relative;
+    z-index: 5;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 11px 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    position: relative;
+    transition: background .3s, transform .3s, box-shadow .3s;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 5px;
+    width: 0;
+    height: 2px;
+    background: var(--green-light);
+    transition: .3s;
+    transform: translateX(-50%);
+}
+
+nav a:hover,
+nav a.active {
+    color: white;
+    background: var(--green);
+    text-decoration: none;
+}
+
+nav a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,.2);
+}
+
+nav a:hover::after {
+    width: 55%;
+}
+
+nav a.active::after {
+    width: 40%;
+}
+
+/* MOBILE MENU BUTTON */
+
+.menu-toggle {
+    display: none;
+    width: 48px;
+    height: 45px;
+    margin: 18px auto 0;
+    border: 1px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.08);
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: white;
+    border-radius: 5px;
+    transition: .3s;
+}
+
+.menu-toggle.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.intro {
+    max-width: 1100px;
+    margin: 40px auto 30px;
+    padding: 0 25px;
+    text-align: center;
+    animation: fadeIn 1.2s ease both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.intro p {
+    font-size: clamp(15px, 1.5vw, 18px);
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.intro strong {
+    color: var(--green);
+}
+
+/* =========================================
+   GALLERY SECTION
+========================================= */
+
+.gallery-section {
+    max-width: 1350px;
+    margin: 25px auto 70px;
+    padding: 20px 25px;
+}
+
+.gallery-title {
+    text-align: center;
+    font-size: clamp(23px, 3vw, 36px);
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 15px;
+    position: relative;
+    line-height: 1.4;
+}
+
+.gallery-title::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 4px;
+    background: var(--green-light);
+    border-radius: 10px;
+    margin: 15px auto 35px;
+    transition: width .4s;
+}
+
+.gallery-title:hover::after {
+    width: 150px;
+}
+
+/* =========================================
+   RESPONSIVE GALLERY GRID
+========================================= */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+/* =========================================
+   GALLERY CARDS
+========================================= */
+
+.gallery-item {
+    min-width: 0;
+    position: relative;
+    background: var(--card);
+    padding: 12px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease,
+        border-color .4s ease;
+
+    opacity: 0;
+    transform: translateY(35px);
+}
+
+.gallery-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gallery-item:hover {
+    transform: translateY(-8px);
+    box-shadow:
+        0 15px 35px rgba(23,107,69,.18),
+        0 0 0 2px rgba(32,184,117,.2);
+    border-color: var(--green-light);
+}
+
+/* =========================================
+   IMAGE
+========================================= */
+
+.gallery-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #dfe8e2;
+}
+
+.gallery-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    transition:
+        transform .7s cubic-bezier(.2,.7,.3,1),
+        filter .5s;
+}
+
+.gallery-item:hover .gallery-image img {
+    transform: scale(1.1);
+    filter: brightness(.78);
+}
+
+/* =========================================
+   IMAGE OVERLAY
+========================================= */
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(
+        to top,
+        rgba(10,30,20,.85),
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity .4s;
+}
+
+.gallery-item:hover .image-overlay {
+    opacity: 1;
+}
+
+.image-overlay span {
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    transform: translateY(15px);
+    transition: transform .4s;
+}
+
+.gallery-item:hover .image-overlay span {
+    transform: translateY(0);
+}
+
+/* =========================================
+   IMAGE CAPTIONS
+========================================= */
+
+.gallery-item h3 {
+    color: var(--green);
+    text-align: center;
+    font-size: clamp(17px, 1.5vw, 21px);
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 17px 5px 10px;
+    transition: color .3s;
+}
+
+.gallery-item:hover h3 {
+    color: var(--green-light);
+}
+
+.gallery-item p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+    text-align: center;
+    margin: 0 8px 12px;
+}
+
+/* =========================================
+   BOTTOM DESCRIPTION
+========================================= */
+
+.description {
+    background: var(--navy);
+    padding: 55px 25px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.description::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 35px solid rgba(32,184,117,.12);
+    border-radius: 50%;
+    top: -160px;
+    left: -100px;
+}
+
+.description::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 25px solid rgba(255,255,255,.04);
+    border-radius: 50%;
+    bottom: -140px;
+    right: -80px;
+}
+
+.description-content {
+    max-width: 1000px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.description h2 {
+    color: var(--green-light);
+    font-size: clamp(23px, 3vw, 32px);
+    font-weight: bold;
+    line-height: 1.4;
+    margin-bottom: 18px;
+}
+
+.description p {
+    color: white;
+    font-size: clamp(14px, 1.5vw, 17px);
+    line-height: 1.9;
+    margin: auto;
+}
+
+/* =========================================
+   EXPLORE BUTTON
+========================================= */
+
+.explore-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--green-light);
+    color: white;
+    padding: 14px 30px;
+    border-radius: 30px;
+    margin-top: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: transform .3s, background .3s, box-shadow .3s;
+}
+
+.explore-btn:hover,
+.explore-btn:focus {
+    background: #138653;
+    color: white;
+    text-decoration: none;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(32,184,117,.35);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    background: #152033;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: auto;
+}
+
+footer p {
+    color: white;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 5px 0;
+}
+
+footer p:first-child {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.footer-credit {
+    margin-top: 12px !important;
+    color: #b9c8d8 !important;
+    font-size: 13px !important;
+}
+
+.footer-credit a {
+    color: var(--green-light);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.footer-credit a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.footer-divider {
+    width: 60px;
+    height: 3px;
+    background: var(--green-light);
+    margin: 15px auto;
+    border-radius: 5px;
+}
+
+/* =========================================
+   BACK TO TOP
+========================================= */
+
+.back-to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,.2);
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: .3s;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: var(--green-light);
+    transform: translateY(-4px);
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .gallery-section {
+        padding: 20px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .gallery-image {
+        aspect-ratio: 4 / 3;
+    }
+
+}
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 23px 15px;
+    }
+
+    header h1 {
+        max-width: 550px;
+        margin: auto;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-container {
+        margin-top: 0;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        margin-top: 15px;
+        padding: 12px;
+        background: rgba(0,0,0,.18);
+        border-radius: 14px;
+    }
+
+    nav.open {
+        display: flex;
+        animation: menuOpen .25s ease;
+    }
+
+    @keyframes menuOpen {
+        from {
+            opacity: 0;
+            transform: translateY(-8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    nav a {
+        display: flex;
+        width: 100%;
+        padding: 13px 15px;
+        margin: 0;
+        border-radius: 10px;
+        justify-content: center;
+    }
+
+    nav a:hover {
+        transform: none;
+    }
+
+    nav a::after {
+        display: none;
+    }
+
+    .intro {
+        margin: 30px auto 20px;
+        padding: 0 20px;
+    }
+
+    .gallery-section {
+        margin: 20px auto 45px;
+        padding: 15px;
+    }
+
+    .gallery {
+        gap: 18px;
+    }
+
+    .gallery-item {
+        padding: 10px;
+        border-radius: 14px;
+    }
+
+    .gallery-image {
+        border-radius: 10px;
+    }
+
+    .gallery-image img {
+        border-radius: 10px;
+    }
+
+    .gallery-item h3 {
+        margin-top: 13px;
+    }
+
+    .gallery-item p {
+        font-size: 13px;
+    }
+
+    .description {
+        padding: 40px 20px;
+    }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 550px) {
+
+    header h1 {
+        font-size: 23px;
+        letter-spacing: 1px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .gallery-section {
+        padding: 12px 16px;
+    }
+
+    .gallery-title {
+        font-size: 23px;
+    }
+
+    .gallery-title::after {
+        margin-bottom: 25px;
+    }
+
+    .gallery-item {
+        padding: 11px;
+    }
+
+    .gallery-image {
+        aspect-ratio: 16 / 10;
+    }
+
+    .gallery-item h3 {
+        font-size: 20px;
+    }
+
+    .gallery-item p {
+        font-size: 14px;
+        padding: 0 5px;
+    }
+
+    /* Always show overlay text on touch devices */
+
+    .image-overlay {
+        opacity: 1;
+        padding: 15px;
+        background: linear-gradient(
+            to top,
+            rgba(10,30,20,.75),
+            transparent 55%
+        );
+    }
+
+    .image-overlay span {
+        transform: none;
+        font-size: 13px;
+    }
+
+    .gallery-item:hover {
+        transform: translateY(-4px);
+    }
+
+    .explore-btn {
+        display: flex;
+        width: 100%;
+        max-width: 300px;
+        margin: 25px auto 0;
+    }
+
+    footer {
+        padding: 25px 15px;
+    }
+
+    footer p {
+        font-size: 13px;
+    }
+
+    .back-to-top {
+        width: 40px;
+        height: 40px;
+        right: 14px;
+        bottom: 14px;
+    }
+
+}
+
+/* =========================================
+   VERY SMALL DEVICES
+========================================= */
+
+@media (max-width: 360px) {
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    .intro p {
+        font-size: 14px;
+    }
+
+    .gallery-title {
+        font-size: 21px;
+    }
+
+    .gallery-item h3 {
+        font-size: 18px;
+    }
+
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .gallery-item {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header>
+
+    <div class="header-content">
+
+        <h1>LESOTHO TOURISM GALLERY</h1>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="mainNavigation">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <div class="nav-container">
+
+            <nav id="mainNavigation">
+
+                <a href="index.html">Home</a>
+
+                <a href="about.html">About</a>
+
+                <a href="services.html">Services</a>
+
+                <a href="contact.html">Contact</a>
+
+                <a href="gallery.html">Gallery</a>
+
+            </nav>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================
+     INTRODUCTION
+========================================= -->
+
+<section class="intro">
+
+    <p>
+        Welcome to the beautiful <strong>Kingdom of Lesotho</strong>!
+        Explore our breathtaking mountains, waterfalls,
+        national parks, historical landmarks and luxury lodges.
+        Discover the natural beauty of the Mountain Kingdom.
+    </p>
+
+</section>
+
+
+<!-- =========================================
+     GALLERY
+========================================= -->
+
+<section class="gallery-section">
+
+    <h2 class="gallery-title">
+        EXPLORE OUR BEAUTIFUL PLACES
+    </h2>
+
+    <div class="gallery">
+
+        <!-- MALETSUNYANE FALLS -->
+
+        <article class="gallery-item">
+
+            <div class="gallery-image">
+
+                <img
+                    src="maletsunyane falls.jpg"
+                    alt="Maletsunyane Falls in Semonkong, Lesotho"
+                    loading="lazy">
+
+                <div class="image-overlay">
+                    <span>Discover the magnificent waterfall</span>
+                </div>
+
+            </div>
+
+            <h3>Maletsunyane Falls</h3>
+
+            <p>
+                Experience one of Africa's highest
+                single-drop waterfalls near Semonkong.
+            </p>
+
+        </article>
+
+
+        <!-- TSEHLANYANE NATIONAL PARK -->
+
+        <article class="gallery-item">
+
+            <div class="gallery-image">
+
+                <img
+                    src="Tsehlanyane National Park.jpg"
+                    alt="Ts'ehlanyane National Park mountain landscape"
+                    loading="lazy">
+
+                <div class="image-overlay">
+                    <span>Explore the natural mountain beauty</span>
+                </div>
+
+            </div>
+
+            <h3>Ts'ehlanyane National Park</h3>
+
+            <p>
+                Discover beautiful forests, mountain scenery
+                and unique natural attractions.
+            </p>
+
+        </article>
+
+
+        <!-- THABA BOSIU -->
+
+        <article class="gallery-item">
+
+            <div class="gallery-image">
+
+                <img
+                    src="Thaba Bosiu.jpg"
+                    alt="Thaba Bosiu historical mountain in Lesotho"
+                    loading="lazy">
+
+                <div class="image-overlay">
+                    <span>Discover Basotho history</span>
+                </div>
+
+            </div>
+
+            <h3>Thaba Bosiu</h3>
+
+            <p>
+                Visit the historic mountain stronghold
+                of King Moshoeshoe I.
+            </p>
+
+        </article>
+
+
+        <!-- BOKONG NATURE RESERVE -->
+
+        <article class="gallery-item">
+
+            <div class="gallery-image">
+
+                <img
+                    src="Bokong Nature Reserve.jpg"
+                    alt="Bokong Nature Reserve high mountain scenery"
+                    loading="lazy">
+
+                <div class="image-overlay">
+                    <span>Experience spectacular mountain views</span>
+                </div>
+
+            </div>
+
+            <h3>Bokong Nature Reserve</h3>
+
+            <p>
+                Enjoy breathtaking high-altitude scenery
+                and beautiful natural surroundings.
+            </p>
+
+        </article>
+
+
+        <!-- MALIBA LODGE -->
+
+        <article class="gallery-item">
+
+            <div class="gallery-image">
+
+                <img
+                    src="maliba lodge.jpg"
+                    alt="Maliba Lodge surrounded by Lesotho mountains"
+                    loading="lazy">
+
+                <div class="image-overlay">
+                    <span>Experience luxury in the mountains</span>
+                </div>
+
+            </div>
+
+            <h3>Maliba Lodge</h3>
+
+            <p>
+                Discover a beautiful mountain lodge
+                surrounded by the natural beauty of Lesotho.
+            </p>
+
+        </article>
+
+
+        <!-- TSEHLANYANE LODGE -->
+
+        <article class="gallery-item">
+
+            <div class="gallery-image">
+
+                <img
+                    src="tshehlanyane lodge.jpg"
+                    alt="Ts'ehlanyane Lodge mountain accommodation"
+                    loading="lazy">
+
+                <div class="image-overlay">
+                    <span>Relax and enjoy mountain hospitality</span>
+                </div>
+
+            </div>
+
+            <h3>Ts'ehlanyane Lodge</h3>
+
+            <p>
+                Enjoy a peaceful getaway surrounded
+                by beautiful mountain landscapes.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     DESCRIPTION SECTION
+========================================= -->
+
+<section class="description">
+
+    <div class="description-content">
+
+        <h2>DISCOVER THE KINGDOM OF LESOTHO</h2>
+
+        <p>
+            These are some of the most beautiful tourist
+            destinations in Lesotho. From Maletsunyane Falls
+            and Thaba Bosiu to Ts'ehlanyane National Park
+            and Bokong Nature Reserve, the Mountain Kingdom
+            offers unforgettable experiences for visitors.
+        </p>
+
+        <a href="index.html" class="explore-btn">
+            Explore Lesotho
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <p>Visit Lesotho Tourism</p>
+
+        
+        <p>
+            © <span id="year"></span>
+            Kingdom of Lesotho. All Rights Reserved.
+        </p>
+
+        <p>
+            Discover the Beauty of the Mountain Kingdom.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- BACK TO TOP BUTTON -->
+
+<button
+    class="back-to-top"
+    id="backToTop"
+    aria-label="Back to top">
+
+    ↑
+
+</button>
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script>
+
+/* =========================================
+   COPYRIGHT YEAR
+========================================= */
+
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
+
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNavigation = document.getElementById("mainNavigation");
+
+if (menuToggle && mainNavigation) {
+
+    menuToggle.addEventListener("click", function () {
+
+        const isOpen = mainNavigation.classList.toggle("open");
+
+        menuToggle.classList.toggle("open", isOpen);
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+
+    });
+
+    /* Close menu after clicking a link */
+
+    mainNavigation.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", function () {
+
+            mainNavigation.classList.remove("open");
+
+            menuToggle.classList.remove("open");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+        });
+
+    });
+
+    /* Close menu with Escape */
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            mainNavigation.classList.remove("open");
+
+            menuToggle.classList.remove("open");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+        }
+
+    });
+
+    /* Reset mobile menu when switching to desktop */
+
+    window.addEventListener("resize", function () {
+
+        if (window.innerWidth > 768) {
+
+            mainNavigation.classList.remove("open");
+
+            menuToggle.classList.remove("open");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   ACTIVE NAVIGATION LINK
+========================================= */
+
+const currentPage =
+    window.location.pathname.split("/").pop() || "index.html";
+
+document.querySelectorAll("#mainNavigation a").forEach(link => {
+
+    const linkPage = link.getAttribute("href");
+
+    if (linkPage === currentPage) {
+
+        link.classList.add("active");
+
+        link.setAttribute("aria-current", "page");
+
+    }
+
+});
+
+
+/* =========================================
+   GALLERY SCROLL REVEAL
+========================================= */
+
+const galleryItems = document.querySelectorAll(".gallery-item");
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(
+
+        (entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("show");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.08,
+            rootMargin: "0px 0px 50px 0px"
+        }
+
+    );
+
+    galleryItems.forEach(item => {
+        observer.observe(item);
+    });
+
+} else {
+
+    galleryItems.forEach(item => {
+        item.classList.add("show");
+    });
+
+}
+
+
+/* =========================================
+   BACK TO TOP
+========================================= */
+
+const backToTop = document.getElementById("backToTop");
+
+if (backToTop) {
+
+    window.addEventListener("scroll", function () {
+
+        if (window.scrollY > 400) {
+
+            backToTop.classList.add("visible");
+
+        } else {
+
+            backToTop.classList.remove("visible");
+
+        }
+
+    }, { passive: true });
+
+    backToTop.addEventListener("click", function () {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+}
+
+
+/* =========================================
+   IMAGE ERROR HANDLING
+========================================= */
+
+document.querySelectorAll(".gallery-image img").forEach(img => {
+
+    img.addEventListener("error", function () {
+
+        this.style.opacity = "0.4";
+
+        this.alt = "Image unavailable - " + this.alt;
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

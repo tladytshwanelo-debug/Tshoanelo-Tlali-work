@@ -1,0 +1,1775 @@
+
+<!DOCTYPE html>
+<html lang="en-LS">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14243a">
+<meta name="description" content="Discover the beautiful tourist destinations of Lesotho, including Maletsunyane Falls, Ts'ehlanyane National Park, Thaba Bosiu and Bokong Nature Reserve.">
+
+<title>Lesotho Tourism | Discover Our Destinations</title>
+
+<style>
+
+/* =====================================
+   GLOBAL VARIABLES
+===================================== */
+
+:root {
+    --green: #087c4c;
+    --green-dark: #06643e;
+    --green-light: #d9f1e6;
+
+    --navy: #10223e;
+    --navy-light: #193253;
+
+    --background: #f1f1f3;
+    --card: #ffffff;
+    --navbar-bg: #ffffff;
+    --text: #293043;
+    --muted: #657083;
+    --border: #e5e7eb;
+
+    --shadow: 0 7px 22px rgba(0,0,0,.09);
+}
+
+/* DARK THEME */
+
+body.dark {
+    --background: #171c27;
+    --card: #222b3a;
+    --navbar-bg: #101d32;
+    --text: #e4e9f1;
+    --muted: #b6c0ce;
+    --border: #3b4658;
+
+    --green-light: #173d32;
+    --navy: #101d32;
+
+    --shadow: 0 7px 22px rgba(0,0,0,.25);
+}
+
+/* =====================================
+   RESET
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    overflow-x: clip;
+    min-width: 320px;
+    transition: background .35s ease, color .35s ease;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* =====================================
+   STANDARD NAVIGATION
+===================================== */
+
+.navbar {
+    width: 100%;
+    min-height: 78px;
+    background: var(--navbar-bg);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    padding: 10px 4%;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,.05);
+
+    transition: background .3s;
+}
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.logo {
+    width: 75px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.brand-name {
+    color: var(--text);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(15px, 2.5vw, 35px);
+}
+
+.nav-link {
+    position: relative;
+    color: var(--text);
+
+    font-size: 16px;
+    padding: 15px 5px;
+
+    white-space: nowrap;
+    transition: .3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--green);
+}
+
+.nav-link.active::after {
+    content: "";
+
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: var(--green);
+    border-radius: 5px;
+}
+
+/* THEME BUTTON */
+
+.theme-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 9px 16px;
+
+    border: 2px solid var(--border);
+    border-radius: 30px;
+
+    background: var(--card);
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition: .3s;
+    flex-shrink: 0;
+}
+
+.theme-btn:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+/* MOBILE MENU */
+
+.menu-toggle {
+    display: none;
+
+    background: transparent;
+    border: none;
+
+    font-size: 27px;
+    color: var(--green);
+
+    cursor: pointer;
+    padding: 8px;
+}
+
+/* =====================================
+   HERO
+===================================== */
+
+.hero {
+    position: relative;
+
+    width: calc(100% - 40px);
+    min-height: 300px;
+
+    margin: 20px auto;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            rgba(15,35,65,.65),
+            rgba(15,35,65,.75)
+        ),
+        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b")
+        center/cover no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    color: white;
+
+    padding: 30px 20px;
+
+    border-bottom: 7px solid var(--green);
+
+    animation: heroEntrance 1s ease;
+}
+
+.hero h1 {
+    max-width: 100%;
+    font-size: clamp(27px, 5vw, 55px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+@keyframes heroEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   PLACES SECTION
+===================================== */
+
+.places-section {
+    width: 100%;
+    padding: 40px 4% 60px;
+}
+
+.section-title {
+    text-align: center;
+
+    color: var(--green);
+
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 800;
+
+    margin-bottom: 40px;
+    line-height: 1.3;
+}
+
+.section-title::after {
+    content: "";
+
+    display: block;
+
+    width: 90px;
+    height: 4px;
+
+    background: var(--green);
+
+    border-radius: 10px;
+
+    margin: 13px auto;
+
+    transition: width .4s;
+}
+
+.section-title:hover::after {
+    width: 160px;
+}
+
+/* =====================================
+   DESTINATION LIST
+===================================== */
+
+.places {
+    width: 100%;
+    max-width: 1400px;
+
+    margin: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 28px;
+}
+
+/* =====================================
+   DESTINATION CARD
+===================================== */
+
+.place-card {
+    width: 100%;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    padding: 16px;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 46%) minmax(0, 54%);
+
+    align-items: stretch;
+
+    min-height: 320px;
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform .4s,
+        box-shadow .4s,
+        background .3s;
+
+    opacity: 0;
+    transform: translateY(35px);
+}
+
+.place-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.place-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(23,107,69,.17);
+}
+
+/* DESTINATION IMAGE */
+
+.place-image {
+    width: 100%;
+    min-height: 285px;
+
+    overflow: hidden;
+
+    border-radius: 15px;
+
+    position: relative;
+    background: var(--green-light);
+}
+
+.place-image img {
+    width: 100%;
+    height: 100%;
+
+    min-height: 285px;
+
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+
+    transition: transform .7s ease;
+}
+
+.place-card:hover .place-image img {
+    transform: scale(1.06);
+}
+
+.place-image::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,.25),
+        transparent 55%
+    );
+
+    pointer-events: none;
+}
+
+/* DESTINATION INFORMATION */
+
+.place-info {
+    padding: clamp(20px, 3vw, 35px);
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: flex-start;
+
+    min-width: 0;
+}
+
+.place-info h3 {
+    color: var(--green);
+
+    font-size: clamp(22px, 2.2vw, 30px);
+    font-weight: 800;
+
+    line-height: 1.3;
+    margin-bottom: 15px;
+
+    transition: color .3s;
+}
+
+.place-card:hover .place-info h3 {
+    color: var(--green-dark);
+}
+
+body.dark .place-card:hover .place-info h3 {
+    color: #5dd39e;
+}
+
+.place-info p {
+    font-size: 16px;
+    line-height: 1.75;
+
+    color: var(--text);
+
+    margin-bottom: 18px;
+
+    overflow-wrap: break-word;
+}
+
+.location {
+    color: var(--muted);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    margin-bottom: 20px;
+}
+
+/* =====================================
+   EXPLORE BUTTON
+===================================== */
+
+.explore-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+
+    padding: 12px 23px;
+
+    background: var(--green);
+    color: white;
+
+    border: 2px solid var(--green);
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    transition:
+        background .3s,
+        color .3s,
+        transform .3s,
+        box-shadow .3s;
+
+    text-align: center;
+}
+
+.explore-btn:hover {
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+    color: white;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 18px rgba(32,184,117,.25);
+}
+
+.explore-btn:focus-visible {
+    outline: 3px solid var(--green-light);
+    outline-offset: 4px;
+}
+
+/* =====================================
+   STANDARD FOOTER
+===================================== */
+
+footer {
+    background: #101d32;
+    color: white;
+
+    padding: 40px 5% 20px;
+    margin-top: 25px;
+}
+
+.footer-container {
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+
+    gap: 40px;
+}
+
+/* FOOTER BRAND */
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.footer-brand-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.footer-brand p {
+    max-width: 320px;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: #cbd5e1;
+}
+
+/* FOOTER COLUMNS */
+
+.footer-column h3 {
+    font-size: 18px;
+    margin-bottom: 18px;
+    color: white;
+}
+
+.footer-column a {
+    display: block;
+
+    color: #cbd5e1;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    margin-bottom: 13px;
+
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: #48d795;
+    padding-left: 5px;
+}
+
+/* FOOTER BOTTOM */
+
+.footer-bottom {
+    max-width: 1200px;
+
+    margin: 35px auto 0;
+
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255,255,255,.15);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    color: #cbd5e1;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   BACK TO TOP
+===================================== */
+
+.back-top {
+    position: fixed;
+
+    bottom: 20px;
+    right: 20px;
+
+    width: 46px;
+    height: 46px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: var(--green);
+    color: white;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(10px);
+
+    transition: .3s;
+
+    z-index: 999;
+}
+
+.back-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-top:hover {
+    background: var(--green-dark);
+}
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        padding: 10px 3%;
+        gap: 12px;
+    }
+
+    .logo {
+        width: 60px;
+    }
+
+    .brand-name {
+        font-size: 21px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-link {
+        font-size: 14px;
+    }
+
+    .theme-btn {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .places-section {
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
+    .place-card {
+        grid-template-columns: minmax(0, 44%) minmax(0, 56%);
+        min-height: 290px;
+    }
+
+    .place-image,
+    .place-image img {
+        min-height: 260px;
+    }
+
+    .place-info {
+        padding: 22px;
+    }
+
+    .place-info p {
+        font-size: 15px;
+    }
+
+    .footer-container {
+        gap: 25px;
+    }
+
+}
+
+/* =====================================
+   MOBILE NAVIGATION
+===================================== */
+
+@media (max-width: 760px) {
+
+    .navbar {
+        min-height: 70px;
+
+        display: flex;
+        flex-wrap: wrap;
+
+        padding: 10px 15px;
+        gap: 10px;
+    }
+
+    .brand {
+        margin-right: auto;
+    }
+
+    .logo {
+        width: 55px;
+        height: 40px;
+    }
+
+    .brand-name {
+        font-size: 20px;
+    }
+
+    /* MOBILE MENU BUTTON */
+
+    .menu-toggle {
+        display: block;
+        order: 2;
+    }
+
+    .theme-btn {
+        order: 3;
+        padding: 8px 12px;
+    }
+
+    /* MOBILE DROPDOWN */
+
+    .nav-links {
+        display: none;
+
+        order: 4;
+
+        position: static;
+
+        width: 100%;
+
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+
+        gap: 0;
+
+        padding: 10px 0;
+
+        border-top: 1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-link {
+        display: block;
+
+        width: 100%;
+
+        padding: 13px 12px;
+
+        font-size: 16px;
+
+        border-radius: 7px;
+    }
+
+    .nav-link:hover {
+        background: rgba(8,124,76,.08);
+    }
+
+    .nav-link.active::after {
+        bottom: 5px;
+        left: 12px;
+        width: 40px;
+    }
+
+    /* HERO */
+
+    .hero {
+        width: calc(100% - 24px);
+
+        min-height: 230px;
+
+        margin: 12px auto;
+
+        padding: 25px 15px;
+
+        border-radius: 15px;
+    }
+
+    .hero h1 {
+        font-size: clamp(27px, 6vw, 40px);
+        letter-spacing: 1px;
+    }
+
+    /* SECTION */
+
+    .places-section {
+        padding: 30px 14px 40px;
+    }
+
+    .section-title {
+        font-size: 26px;
+        margin-bottom: 30px;
+    }
+
+    .places {
+        gap: 22px;
+    }
+
+    /* STACK DESTINATION CARD */
+
+    .place-card {
+        grid-template-columns: 1fr;
+
+        padding: 12px;
+
+        min-height: auto;
+
+        border-radius: 15px;
+    }
+
+    .place-image {
+        width: 100%;
+
+        height: auto;
+        min-height: 0;
+
+        aspect-ratio: 16 / 9;
+
+        border-radius: 12px;
+    }
+
+    .place-image img {
+        width: 100%;
+        height: 100%;
+
+        min-height: 0;
+
+        aspect-ratio: 16 / 9;
+    }
+
+    .place-info {
+        width: 100%;
+
+        padding: 22px 12px 15px;
+    }
+
+    .place-info h3 {
+        font-size: 24px;
+        margin-bottom: 12px;
+    }
+
+    .place-info p {
+        font-size: 15px;
+        line-height: 1.7;
+
+        margin-bottom: 15px;
+    }
+
+    .location {
+        font-size: 13px;
+        margin-bottom: 17px;
+    }
+
+    .explore-btn {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    /* FOOTER */
+
+    footer {
+        padding: 35px 20px 20px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+        text-align: center;
+    }
+
+    .footer-brand {
+        align-items: center;
+    }
+
+    .footer-brand p {
+        max-width: 500px;
+    }
+
+    .footer-brand-name {
+        justify-content: center;
+    }
+
+    .footer-column {
+        width: 100%;
+    }
+
+    .footer-column h3 {
+        margin-bottom: 14px;
+    }
+
+    .footer-column a {
+        padding: 4px 0;
+    }
+
+    .footer-column a:hover {
+        padding-left: 0;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+
+        margin-top: 25px;
+        padding-top: 20px;
+
+        gap: 8px;
+    }
+
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 9px 11px;
+        gap: 7px;
+    }
+
+    .brand {
+        gap: 7px;
+    }
+
+    .logo {
+        width: 45px;
+        height: 35px;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .menu-toggle {
+        font-size: 23px;
+        padding: 5px;
+    }
+
+    .theme-btn {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 200px;
+        padding: 20px 12px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+        line-height: 1.25;
+    }
+
+    .places-section {
+        padding: 25px 10px 35px;
+    }
+
+    .section-title {
+        font-size: 23px;
+    }
+
+    .place-card {
+        padding: 10px;
+    }
+
+    .place-image {
+        aspect-ratio: 4 / 3;
+    }
+
+    .place-info {
+        padding: 18px 8px 10px;
+    }
+
+    .place-info h3 {
+        font-size: 21px;
+    }
+
+    .place-info p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .explore-btn {
+        font-size: 14px;
+        padding: 11px 15px;
+    }
+
+    .footer-brand-name {
+        font-size: 21px;
+    }
+
+    .footer-brand p {
+        font-size: 13px;
+    }
+
+    .footer-column h3 {
+        font-size: 17px;
+    }
+
+    .footer-column a {
+        font-size: 13px;
+    }
+
+    .back-top {
+        right: 12px;
+        bottom: 12px;
+        width: 42px;
+        height: 42px;
+    }
+
+}
+
+/* =====================================
+   EXTRA SMALL MOBILE
+===================================== */
+
+@media (max-width: 360px) {
+
+    .brand-name {
+        font-size: 16px;
+    }
+
+    .logo {
+        width: 40px;
+    }
+
+    .theme-btn {
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .section-title {
+        font-size: 21px;
+    }
+
+    .place-info h3 {
+        font-size: 19px;
+    }
+
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+:focus-visible {
+    outline: 3px solid #48d795;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================
+     NAVIGATION
+===================================== -->
+
+<nav class="navbar">
+
+    <a href="index.html" class="brand">
+
+        <svg class="logo" viewBox="0 0 100 55" aria-hidden="true">
+
+            <path d="M5 45 L35 7 L65 45 H49 L35 27 L21 45 Z"
+                  fill="#39A878"/>
+
+            <path d="M32 45 L65 5 L98 45 H80 L65 26 L49 45 Z"
+                  fill="#152C4C"/>
+
+        </svg>
+
+        <span class="brand-name">Lesotho</span>
+
+    </a>
+
+    <button class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="navLinks">
+
+        ☰
+
+    </button>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="index.html" class="nav-link">Home</a>
+
+        <a href="about.html" class="nav-link">About</a>
+
+        <a href="services.html" class="nav-link">Services</a>
+
+        <a href="gallery.html" class="nav-link">Gallery</a>
+
+        <a href="contact.html" class="nav-link">Contact</a>
+
+    </div>
+
+    <button class="theme-btn" id="themeToggle" type="button">
+
+        <span id="themeIcon">☀️</span>
+
+        <span id="themeText">Light</span>
+
+    </button>
+
+</nav>
+
+
+<!-- =====================================
+     HERO
+===================================== -->
+
+<section class="hero">
+
+    <h1>THE KINGDOM OF LESOTHO</h1>
+
+</section>
+
+
+<!-- =====================================
+     DESTINATIONS
+===================================== -->
+
+<main>
+
+<section class="places-section" id="destinations">
+
+    <h2 class="section-title">
+        TOP PLACES TO VISIT
+    </h2>
+
+    <div class="places">
+
+        <!-- MALETSUNYANE FALLS -->
+
+        <article class="place-card">
+
+            <div class="place-image">
+
+                <img
+                    src="Maletsunyane Falls.jpg"
+                    alt="Maletsunyane Falls in Semonkong"
+                    loading="lazy">
+
+            </div>
+
+            <div class="place-info">
+
+                <h3>Maletsunyane Falls</h3>
+
+                <p>
+                    Maletsunyane Falls is one of the highest
+                    single-drop waterfalls in Africa. It falls
+                    about 192 metres into a beautiful gorge
+                    near Semonkong.
+                </p>
+
+                <div class="location">
+                    📍 Maletsunyane Falls, Semonkong
+                </div>
+
+                <a href="gallery.html" class="explore-btn">
+                    Explore Destination
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- TSEHLANYANE -->
+
+        <article class="place-card">
+
+            <div class="place-image">
+
+                <img
+                    src="Tsehlanyane National Park.jpg"
+                    alt="Ts'ehlanyane National Park"
+                    loading="lazy">
+
+            </div>
+
+            <div class="place-info">
+
+                <h3>Ts'ehlanyane National Park</h3>
+
+                <p>
+                    Explore beautiful forests, mountain
+                    landscapes, indigenous plants and
+                    unforgettable outdoor experiences
+                    in one of Lesotho's most beautiful parks.
+                </p>
+
+                <div class="location">
+                    📍 Leribe, Lesotho
+                </div>
+
+                <a href="gallery.html" class="explore-btn">
+                    Explore Destination
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- THABA BOSIU -->
+
+        <article class="place-card">
+
+            <div class="place-image">
+
+                <img
+                    src="Thaba Bosiu.jpg"
+                    alt="Historic Thaba Bosiu mountain"
+                    loading="lazy">
+
+            </div>
+
+            <div class="place-info">
+
+                <h3>Thaba Bosiu</h3>
+
+                <p>
+                    Discover the historic mountain stronghold
+                    of King Moshoeshoe I and learn about the
+                    rich heritage and history of the Basotho nation.
+                </p>
+
+                <div class="location">
+                    📍 Thaba Bosiu, Lesotho
+                </div>
+
+                <a href="gallery.html" class="explore-btn">
+                    Explore Destination
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- BOKONG -->
+
+        <article class="place-card">
+
+            <div class="place-image">
+
+                <img
+                    src="Bokong Nature Reserve.jpg"
+                    alt="Bokong Nature Reserve mountain scenery"
+                    loading="lazy">
+
+            </div>
+
+            <div class="place-info">
+
+                <h3>Bokong Nature Reserve</h3>
+
+                <p>
+                    Enjoy spectacular mountain scenery,
+                    high-altitude landscapes and beautiful
+                    views across the Lesotho Highlands.
+                </p>
+
+                <div class="location">
+                    📍 Lesotho Highlands
+                </div>
+
+                <a href="gallery.html" class="explore-btn">
+                    Explore Destination
+                </a>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+
+    <div class="footer-container">
+
+        <!-- BRAND -->
+
+        <div class="footer-brand">
+
+            <div class="footer-brand-name">
+
+                <svg width="65" height="42" viewBox="0 0 100 55" aria-hidden="true">
+
+                    <path d="M5 45 L35 7 L65 45 H49 L35 27 L21 45 Z"
+                          fill="#39A878"/>
+
+                    <path d="M32 45 L65 5 L98 45 H80 L65 26 L49 45 Z"
+                          fill="#ffffff"/>
+
+                </svg>
+
+                Lesotho
+
+            </div>
+
+            <p>
+                Welcome to the Kingdom of Lesotho,
+                the Mountain Kingdom. Discover our
+                beautiful destinations, rich culture
+                and unforgettable experiences.
+            </p>
+
+        </div>
+
+
+        <!-- QUICK LINKS -->
+
+        <div class="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About Us</a>
+
+            <a href="services.html">Our Services</a>
+
+            <a href="gallery.html">Tourist Attractions</a>
+
+            <a href="contact.html">Contact Us</a>
+
+        </div>
+
+
+        <!-- EXPLORE LESOTHO -->
+
+        <div class="footer-column">
+
+            <h3>Explore Lesotho</h3>
+
+            <a href="gallery.html">Maletsunyane Falls</a>
+
+            <a href="gallery.html">Ts'ehlanyane National Park</a>
+
+            <a href="gallery.html">Thaba Bosiu</a>
+
+            <a href="gallery.html">Bokong Nature Reserve</a>
+
+            <a href="contact.html">Plan Your Visit</a>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER BOTTOM -->
+
+    <div class="footer-bottom">
+
+        <p>
+            © <span id="year"></span>
+            Kingdom of Lesotho. All Rights Reserved.
+        </p>
+
+        <p>
+            Discover the Beauty of the Mountain Kingdom.
+        </p>
+    </div>
+
+</footer>
+
+
+<!-- =====================================
+     BACK TO TOP
+===================================== -->
+
+<button class="back-top"
+        id="backTop"
+        type="button"
+        aria-label="Back to top">
+
+    ↑
+
+</button>
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+/* =====================================
+   MOBILE NAVIGATION
+===================================== */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+function closeMenu() {
+
+    navLinks.classList.remove("open");
+
+    menuToggle.textContent = "☰";
+
+    menuToggle.setAttribute("aria-expanded", "false");
+
+    menuToggle.setAttribute("aria-label", "Open navigation");
+
+}
+
+menuToggle.addEventListener("click", function() {
+
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+    );
+
+});
+
+/* CLOSE MENU WHEN LINK CLICKED */
+
+document.querySelectorAll(".nav-link").forEach(link => {
+
+    link.addEventListener("click", closeMenu);
+
+});
+
+/* CLOSE MENU WHEN CLICKING OUTSIDE */
+
+document.addEventListener("click", function(event) {
+
+    if (
+        !navLinks.contains(event.target) &&
+        !menuToggle.contains(event.target)
+    ) {
+
+        closeMenu();
+
+    }
+
+});
+
+/* RESET MOBILE MENU ON DESKTOP */
+
+window.addEventListener("resize", function() {
+
+    if (window.innerWidth > 760) {
+
+        closeMenu();
+
+    }
+
+});
+
+
+/* =====================================
+   ACTIVE NAVIGATION
+===================================== */
+
+const currentPage =
+    window.location.pathname.split("/").pop().toLowerCase()
+    || "index.html";
+
+document.querySelectorAll(".nav-link").forEach(link => {
+
+    const page = link.getAttribute("href").toLowerCase();
+
+    if (page === currentPage) {
+
+        link.classList.add("active");
+
+    }
+
+});
+
+
+/* =====================================
+   LIGHT AND DARK MODE
+===================================== */
+
+const themeToggle = document.getElementById("themeToggle");
+
+const themeIcon = document.getElementById("themeIcon");
+
+const themeText = document.getElementById("themeText");
+
+
+function applyTheme(theme) {
+
+    const dark = theme === "dark";
+
+    document.body.classList.toggle("dark", dark);
+
+    themeIcon.textContent = dark ? "🌙" : "☀️";
+
+    themeText.textContent = dark ? "Dark" : "Light";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        dark ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+    const themeColor = document.querySelector(
+        'meta[name="theme-color"]'
+    );
+
+    themeColor.setAttribute(
+        "content",
+        dark ? "#101d32" : "#14243a"
+    );
+
+    try {
+
+        localStorage.setItem(
+            "lesotho-tourism-theme",
+            theme
+        );
+
+    } catch(error) {
+
+        console.warn("Theme preference could not be saved.");
+
+    }
+
+}
+
+
+/* LOAD SAVED THEME */
+
+let savedTheme = null;
+
+try {
+
+    savedTheme = localStorage.getItem(
+        "lesotho-tourism-theme"
+    );
+
+} catch(error) {
+
+    savedTheme = null;
+
+}
+
+if (savedTheme === "dark" || savedTheme === "light") {
+
+    applyTheme(savedTheme);
+
+} else {
+
+    const systemDark = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+    ).matches;
+
+    applyTheme(systemDark ? "dark" : "light");
+
+}
+
+
+/* CHANGE THEME */
+
+themeToggle.addEventListener("click", function() {
+
+    const dark = document.body.classList.contains("dark");
+
+    applyTheme(dark ? "light" : "dark");
+
+});
+
+
+/* =====================================
+   DESTINATION SCROLL ANIMATION
+===================================== */
+
+const cards = document.querySelectorAll(".place-card");
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("show");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.08
+    });
+
+    cards.forEach(card => observer.observe(card));
+
+} else {
+
+    cards.forEach(card => card.classList.add("show"));
+
+}
+
+
+/* =====================================
+   BACK TO TOP
+===================================== */
+
+const backTop = document.getElementById("backTop");
+
+function handleScroll() {
+
+    if (window.scrollY > 400) {
+
+        backTop.classList.add("show");
+
+    } else {
+
+        backTop.classList.remove("show");
+
+    }
+
+}
+
+window.addEventListener("scroll", handleScroll, {
+    passive: true
+});
+
+handleScroll();
+
+backTop.addEventListener("click", function() {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+
+/* =====================================
+   COPYRIGHT YEAR
+===================================== */
+
+document.querySelectorAll(".copyright-year").forEach(element => {
+
+    element.textContent = new Date().getFullYear();
+
+});
+
+
+/* =====================================
+   IMAGE ERROR HANDLING
+===================================== */
+
+document.querySelectorAll(".place-card img").forEach(img => {
+
+    img.addEventListener("error", function() {
+
+        this.style.background = "#d9f1e6";
+
+        this.alt = "Destination image currently unavailable";
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

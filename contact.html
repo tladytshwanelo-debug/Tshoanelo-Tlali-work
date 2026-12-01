@@ -1,0 +1,1644 @@
+
+<!DOCTYPE html>
+<html lang="en-LS">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087c4c">
+
+<title>Contact Us | Kingdom of Lesotho Tourism</title>
+
+<meta name="description" content="Contact Lesotho Tourism and share your experience of the beautiful Mountain Kingdom.">
+
+<style>
+/* =====================================
+   THEME VARIABLES
+===================================== */
+
+:root {
+    color-scheme: light;
+
+    --green: #087c4c;
+    --green-dark: #06643e;
+    --green-light: #d9f1e6;
+
+    --navy: #10223e;
+    --navy-light: #193253;
+
+    --background: #f3f6f8;
+    --card: #ffffff;
+    --surface: #f9fbfd;
+
+    --text: #293043;
+    --heading: #17243a;
+    --muted: #657083;
+
+    --border: #e1e7ec;
+
+    --shadow: 0 7px 22px rgba(0,0,0,.09);
+
+    --input-bg: #f9fbfd;
+    --input-text: #263747;
+
+    --success-bg: #e7f7ee;
+    --success-text: #11633d;
+    --success-border: #b9e5ca;
+
+    --error-bg: #fff0f0;
+    --error-text: #a32727;
+    --error-border: #f1c4c4;
+}
+
+body.dark {
+    color-scheme: dark;
+
+    --green: #22b879;
+    --green-dark: #15945d;
+    --green-light: #143e30;
+
+    --navy: #0b1424;
+    --navy-light: #14243b;
+
+    --background: #0c1422;
+    --card: #162236;
+    --surface: #1c2b40;
+
+    --text: #dce5ef;
+    --heading: #f1f5f9;
+    --muted: #a5b3c5;
+
+    --border: #304158;
+
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
+
+    --input-bg: #101d30;
+    --input-text: #e5edf6;
+
+    --success-bg: #15382b;
+    --success-text: #91e0b6;
+    --success-border: #28694b;
+
+    --error-bg: #3b2026;
+    --error-text: #ffb7b7;
+    --error-border: #713c43;
+}
+
+/* =====================================
+   RESET
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        linear-gradient(
+            rgba(10,25,40,.76),
+            rgba(10,25,40,.82)
+        ),
+        url("bokong arabic accom.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: var(--text);
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-x: hidden;
+
+    transition:
+        background-color .3s,
+        color .3s;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+/* =====================================
+   NAVIGATION
+===================================== */
+
+.navbar {
+    width: 100%;
+    min-height: 78px;
+
+    background: var(--card);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px 4%;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+
+    transition: background .3s;
+}
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 75px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.brand-name {
+    color: var(--heading);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+/* NAV LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-link {
+    position: relative;
+
+    color: var(--text);
+
+    font-size: 15px;
+    padding: 15px 5px;
+
+    transition: .3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--green);
+}
+
+.nav-link.active::after {
+    content: "";
+
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: var(--green);
+    border-radius: 5px;
+}
+
+/* THEME BUTTON */
+
+.theme-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 17px;
+
+    border: 1px solid var(--border);
+    border-radius: 30px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.theme-btn:hover {
+    border-color: var(--green);
+    color: var(--green);
+
+    transform: translateY(-2px);
+}
+
+/* MOBILE MENU */
+
+.menu-toggle {
+    display: none;
+
+    background: transparent;
+    border: none;
+
+    font-size: 27px;
+    color: var(--green);
+
+    cursor: pointer;
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+main {
+    width: 100%;
+    flex: 1;
+
+    padding: 45px 4% 55px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+}
+
+/* =====================================
+   CONTACT FORM
+===================================== */
+
+#myForm {
+    width: 100%;
+    max-width: 1150px;
+
+    background: var(--card);
+
+    padding: 38px 45px;
+
+    border-radius: 18px;
+
+    box-shadow: 0 12px 40px rgba(0,0,0,.25);
+
+    animation: formEntrance .8s ease;
+
+    border-top: 5px solid var(--green);
+
+    transition: background .3s;
+}
+
+@keyframes formEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   FORM HEADING
+===================================== */
+
+.form-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.form-heading h2 {
+    color: var(--green);
+
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 800;
+
+    margin-bottom: 12px;
+}
+
+.form-heading p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* =====================================
+   FORM GRID
+===================================== */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px 28px;
+}
+
+.form-group {
+    width: 100%;
+    min-width: 0;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+/* =====================================
+   LABELS
+===================================== */
+
+.form-group > label:not(.remember) {
+    display: block;
+
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    margin-bottom: 9px;
+}
+
+/* =====================================
+   INPUTS
+===================================== */
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+textarea {
+
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: var(--input-bg);
+
+    color: var(--input-text);
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition:
+        border .3s,
+        box-shadow .3s,
+        background .3s;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"] {
+    height: 49px;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--green);
+
+    background: var(--card);
+
+    box-shadow: 0 0 0 4px rgba(8,124,76,.12);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted);
+    opacity: .8;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(32,184,117,.5);
+    outline-offset: 3px;
+}
+
+/* =====================================
+   GENDER OPTIONS
+===================================== */
+
+.gender-options {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 25px;
+
+    background: var(--surface);
+
+    padding: 14px 16px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.gender-options label {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 0;
+
+    color: var(--text);
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--green);
+
+    width: 17px;
+    height: 17px;
+
+    cursor: pointer;
+}
+
+/* =====================================
+   REVIEW
+===================================== */
+
+textarea {
+    min-height: 125px;
+    resize: vertical;
+
+    line-height: 1.7;
+}
+
+/* =====================================
+   REMEMBER CHECKBOX
+===================================== */
+
+.remember {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 5px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+/* =====================================
+   FORM STATUS
+===================================== */
+
+.form-status {
+    display: none;
+
+    padding: 14px 16px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    margin-top: 5px;
+}
+
+.form-status.success {
+    display: block;
+
+    background: var(--success-bg);
+    color: var(--success-text);
+
+    border: 1px solid var(--success-border);
+}
+
+.form-status.error {
+    display: block;
+
+    background: var(--error-bg);
+    color: var(--error-text);
+
+    border: 1px solid var(--error-border);
+}
+
+/* =====================================
+   SUBMIT BUTTON
+===================================== */
+
+button[type="submit"] {
+    width: 100%;
+
+    padding: 16px;
+
+    background: var(--green);
+
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 16px;
+    font-weight: 800;
+
+    letter-spacing: .5px;
+
+    cursor: pointer;
+
+    margin-top: 5px;
+
+    transition:
+        background .3s,
+        transform .3s,
+        box-shadow .3s;
+}
+
+button[type="submit"]:hover {
+    background: var(--green-dark);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(23,107,69,.3);
+}
+
+button[type="submit"]:active {
+    transform: scale(.98);
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    width: 100%;
+
+    background: #101d32;
+    color: white;
+
+    padding: 42px 5% 20px;
+
+    margin-top: auto;
+
+    box-shadow: 0 -4px 15px rgba(0,0,0,.15);
+}
+
+.footer-container {
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 1.3fr 1fr 1fr;
+
+    gap: 40px;
+}
+
+/* FOOTER BRAND */
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.footer-brand-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.footer-brand p {
+    max-width: 320px;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: #cbd5e1;
+}
+
+/* FOOTER COLUMNS */
+
+.footer-column h3 {
+    font-size: 18px;
+    margin-bottom: 18px;
+    color: white;
+}
+
+.footer-column a {
+    display: block;
+
+    color: #cbd5e1;
+
+    font-size: 14px;
+
+    margin-bottom: 13px;
+
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: #48d795;
+    padding-left: 5px;
+}
+
+/* FOOTER BOTTOM */
+
+.footer-bottom {
+    max-width: 1200px;
+
+    margin: 35px auto 0;
+
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255,255,255,.15);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 15px;
+
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+/* =====================================
+   BACK TO TOP
+===================================== */
+
+.back-top {
+    position: fixed;
+
+    bottom: 25px;
+    right: 25px;
+
+    width: 46px;
+    height: 46px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: var(--green);
+    color: white;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: .3s;
+
+    z-index: 999;
+}
+
+.back-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-top:hover {
+    background: var(--green-dark);
+    transform: translateY(-3px);
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media(max-width: 1000px) {
+
+    .navbar {
+        padding: 10px 3%;
+    }
+
+    .nav-links {
+        gap: 17px;
+    }
+
+    .nav-link {
+        font-size: 14px;
+    }
+
+    .brand-name {
+        font-size: 21px;
+    }
+
+    .theme-btn {
+        padding: 9px 13px;
+    }
+
+    main {
+        padding: 35px 3%;
+    }
+
+    #myForm {
+        padding: 32px;
+    }
+
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media(max-width: 700px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    .navbar {
+        min-height: 75px;
+
+        flex-wrap: wrap;
+
+        padding: 10px 16px;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+    .logo {
+        width: 57px;
+        height: 42px;
+    }
+
+    .brand-name {
+        font-size: 20px;
+    }
+
+    .menu-toggle {
+        display: block;
+        order: 3;
+    }
+
+    .theme-btn {
+        order: 2;
+
+        margin-left: auto;
+        margin-right: 13px;
+
+        padding: 9px 12px;
+
+        font-size: 13px;
+    }
+
+    .nav-links {
+        display: none;
+
+        width: 100%;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 0;
+
+        padding: 12px 0;
+
+        order: 4;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-link {
+        padding: 13px 5px;
+    }
+
+    .nav-link.active::after {
+        width: 45px;
+        bottom: 4px;
+    }
+
+    main {
+        padding: 25px 12px;
+    }
+
+    #myForm {
+        padding: 25px 18px;
+        border-radius: 13px;
+    }
+
+    .form-heading {
+        margin-bottom: 24px;
+    }
+
+    .form-heading h2 {
+        font-size: 25px;
+    }
+
+    .form-heading p {
+        font-size: 13px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .form-group.full-width {
+        grid-column: auto;
+    }
+
+    .gender-options {
+        gap: 17px;
+        flex-wrap: wrap;
+    }
+
+    textarea {
+        min-height: 115px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .back-top {
+        bottom: 18px;
+        right: 15px;
+    }
+
+}
+
+/* =====================================
+   SMALL PHONES
+===================================== */
+
+@media(max-width: 380px) {
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .logo {
+        width: 48px;
+    }
+
+    .theme-btn {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    #myForm {
+        padding: 21px 13px;
+    }
+
+    .form-heading h2 {
+        font-size: 22px;
+    }
+
+    .gender-options {
+        gap: 11px;
+        padding: 12px;
+    }
+
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================
+     NAVIGATION
+===================================== -->
+
+<nav class="navbar">
+
+    <a href="inde.html" class="brand">
+
+        <svg class="logo" viewBox="0 0 100 55" aria-hidden="true">
+            <path d="M5 45 L35 7 L65 45 H49 L35 27 L21 45 Z"
+                  fill="#39A878"/>
+
+            <path d="M32 45 L65 5 L98 45 H80 L65 26 L49 45 Z"
+                  fill="#152C4C"/>
+        </svg>
+
+        <span class="brand-name">Lesotho</span>
+
+    </a>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="inde.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+
+    </div>
+
+    <button class="theme-btn" id="themeToggle" type="button">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+        <span id="themeText">Dark Mode</span>
+    </button>
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false">
+        ☰
+    </button>
+
+</nav>
+
+<!-- =====================================
+     MAIN
+===================================== -->
+
+<main>
+
+<form id="myForm">
+
+    <div class="form-heading">
+
+        <h2>EXPLORE LESOTHO</h2>
+
+        <p>
+            Discover the beauty of the Mountain Kingdom.
+            Share your experience and connect with us.
+        </p>
+
+    </div>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label for="fname">First Name:</label>
+            <input
+                type="text"
+                id="fname"
+                name="firstName"
+                placeholder="Enter first name"
+                autocomplete="given-name"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="lname">Last Name:</label>
+            <input
+                type="text"
+                id="lname"
+                name="lastName"
+                placeholder="Enter last name"
+                autocomplete="family-name"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address:</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter email address"
+                autocomplete="email"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number:</label>
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="Enter phone number"
+                autocomplete="tel"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="pwd">Password:</label>
+            <input
+                type="password"
+                id="pwd"
+                name="password"
+                placeholder="Create password"
+                autocomplete="new-password"
+                minlength="6"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="cpwd">Confirm Password:</label>
+            <input
+                type="password"
+                id="cpwd"
+                name="confirmPassword"
+                placeholder="Confirm password"
+                autocomplete="new-password"
+                minlength="6"
+                required>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="location">Location:</label>
+            <input
+                type="text"
+                id="location"
+                name="location"
+                placeholder="Enter your location"
+                autocomplete="address-level2"
+                required>
+        </div>
+
+        <div class="form-group full-width">
+            <label>Gender:</label>
+
+            <div class="gender-options">
+
+                <label>
+                    <input type="radio" name="gender" value="Male" required>
+                    Male
+                </label>
+
+                <label>
+                    <input type="radio" name="gender" value="Female">
+                    Female
+                </label>
+
+                <label>
+                    <input type="radio" name="gender" value="Others">
+                    Others
+                </label>
+
+            </div>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="lsreview">
+                Review of your stay in Lesotho:
+            </label>
+
+            <textarea
+                id="lsreview"
+                name="review"
+                placeholder="Write your review here..."
+                required></textarea>
+        </div>
+
+        <div class="form-group full-width">
+            <label class="remember">
+
+                <input type="checkbox" id="remember">
+
+                Remember my email on this device
+
+            </label>
+        </div>
+
+        <div class="form-group full-width">
+            <div
+                id="formStatus"
+                class="form-status"
+                role="status"
+                aria-live="polite">
+            </div>
+        </div>
+
+        <div class="form-group full-width">
+            <button type="submit">
+                SUBMIT YOUR DETAILS
+            </button>
+        </div>
+
+    </div>
+
+</form>
+
+</main>
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+
+            <div class="footer-brand-name">
+
+                <svg width="65" height="42" viewBox="0 0 100 55" aria-hidden="true">
+
+                    <path d="M5 45 L35 7 L65 45 H49 L35 27 L21 45 Z"
+                          fill="#39A878"/>
+
+                    <path d="M32 45 L65 5 L98 45 H80 L65 26 L49 45 Z"
+                          fill="#ffffff"/>
+
+                </svg>
+
+                Lesotho
+
+            </div>
+
+            <p>
+                Welcome to the Kingdom of Lesotho,
+                the Mountain Kingdom. Discover our
+                beautiful destinations, rich culture
+                and unforgettable experiences.
+            </p>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <a href="inde.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Our Services</a>
+            <a href="gallery.html">Tourist Attractions</a>
+            <a href="contact.html">Contact Us</a>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Explore Lesotho</h3>
+
+            <a href="gallery.html">Maletsunyane Falls</a>
+            <a href="gallery.html">Ts'ehlanyane National Park</a>
+            <a href="gallery.html">Thaba Bosiu</a>
+            <a href="gallery.html">Bokong Nature Reserve</a>
+            <a href="contact.html">Plan Your Visit</a>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <p>
+            © <span class="copyright-year"></span>
+            Kingdom of Lesotho. All Rights Reserved.
+        </p>
+
+        <p>
+            Discover the Beauty of the Mountain Kingdom.
+        </p>
+
+    </div>
+
+</footer>
+
+<!-- =====================================
+     BACK TO TOP
+===================================== -->
+
+<button
+    class="back-top"
+    id="backTop"
+    type="button"
+    aria-label="Back to top">
+    ↑
+</button>
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+"use strict";
+
+/* =====================================
+   THEME MANAGEMENT
+===================================== */
+
+const themeToggle = document.getElementById("themeToggle");
+const themeText = document.getElementById("themeText");
+const themeIcon = document.getElementById("themeIcon");
+
+const THEME_STORAGE_KEY = "lesotho-tourism-theme";
+
+function getPreferredTheme() {
+
+    try {
+
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+
+        if (savedTheme === "dark" || savedTheme === "light") {
+            return savedTheme;
+        }
+
+    } catch (error) {
+        console.warn("Theme preference unavailable.");
+    }
+
+    return window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+}
+
+function applyTheme(theme, save = true) {
+
+    const isDark = theme === "dark";
+
+    document.body.classList.toggle("dark", isDark);
+
+    if (themeText) {
+        themeText.textContent = isDark
+            ? "Light Mode"
+            : "Dark Mode";
+    }
+
+    if (themeIcon) {
+        themeIcon.textContent = isDark ? "☀️" : "🌙";
+    }
+
+    if (themeToggle) {
+        themeToggle.setAttribute(
+            "aria-label",
+            isDark ? "Switch to light mode" : "Switch to dark mode"
+        );
+    }
+
+    const themeColor = document.querySelector(
+        'meta[name="theme-color"]'
+    );
+
+    if (themeColor) {
+        themeColor.setAttribute(
+            "content",
+            isDark ? "#0c1422" : "#087c4c"
+        );
+    }
+
+    if (save) {
+
+        try {
+            localStorage.setItem(THEME_STORAGE_KEY, theme);
+        } catch (error) {
+            console.warn("Unable to save theme preference.");
+        }
+
+    }
+
+}
+
+applyTheme(getPreferredTheme(), false);
+
+if (themeToggle) {
+
+    themeToggle.addEventListener("click", function() {
+
+        const isDark = document.body.classList.contains("dark");
+
+        applyTheme(isDark ? "light" : "dark");
+
+    });
+
+}
+
+/* =====================================
+   MOBILE NAVIGATION
+===================================== */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+function closeMobileMenu() {
+
+    if (!menuToggle || !navLinks) return;
+
+    navLinks.classList.remove("open");
+
+    menuToggle.textContent = "☰";
+
+    menuToggle.setAttribute("aria-expanded", "false");
+
+    menuToggle.setAttribute("aria-label", "Open navigation");
+
+}
+
+if (menuToggle && navLinks) {
+
+    menuToggle.addEventListener("click", function() {
+
+        const isOpen = navLinks.classList.toggle("open");
+
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation" : "Open navigation"
+        );
+
+    });
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+
+        link.addEventListener("click", closeMobileMenu);
+
+    });
+
+    window.addEventListener("resize", function() {
+
+        if (window.innerWidth > 700) {
+            closeMobileMenu();
+        }
+
+    });
+
+}
+
+/* =====================================
+   ACTIVE NAVIGATION
+===================================== */
+
+const currentPage =
+    window.location.pathname.split("/").pop().toLowerCase()
+    || "contact.html";
+
+document.querySelectorAll(".nav-link").forEach(link => {
+
+    const page = link.getAttribute("href").toLowerCase();
+
+    const isActive = page === currentPage;
+
+    link.classList.toggle("active", isActive);
+
+    if (isActive) {
+        link.setAttribute("aria-current", "page");
+    } else {
+        link.removeAttribute("aria-current");
+    }
+
+});
+
+/* =====================================
+   REMEMBER EMAIL
+===================================== */
+
+const form = document.getElementById("myForm");
+
+const emailInput = document.getElementById("email");
+
+const rememberCheckbox = document.getElementById("remember");
+
+const formStatus = document.getElementById("formStatus");
+
+try {
+
+    const savedEmail = localStorage.getItem("userEmail");
+
+    if (savedEmail && emailInput && rememberCheckbox) {
+
+        emailInput.value = savedEmail;
+
+        rememberCheckbox.checked = true;
+
+    }
+
+} catch (error) {
+
+    console.warn("Local storage is unavailable.");
+
+}
+
+/* =====================================
+   PASSWORD VALIDATION
+===================================== */
+
+const passwordInput = document.getElementById("pwd");
+
+const confirmPasswordInput = document.getElementById("cpwd");
+
+function validatePasswords() {
+
+    if (!confirmPasswordInput.value) {
+
+        confirmPasswordInput.setCustomValidity("");
+
+        return;
+
+    }
+
+    if (passwordInput.value !== confirmPasswordInput.value) {
+
+        confirmPasswordInput.setCustomValidity(
+            "Passwords do not match."
+        );
+
+    } else {
+
+        confirmPasswordInput.setCustomValidity("");
+
+    }
+
+}
+
+passwordInput.addEventListener("input", validatePasswords);
+
+confirmPasswordInput.addEventListener("input", validatePasswords);
+
+/* =====================================
+   FORM SUBMISSION
+===================================== */
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    formStatus.className = "form-status";
+    formStatus.textContent = "";
+
+    validatePasswords();
+
+    if (!form.checkValidity()) {
+
+        form.reportValidity();
+
+        return;
+
+    }
+
+    const firstName =
+        document.getElementById("fname").value.trim();
+
+    const lastName =
+        document.getElementById("lname").value.trim();
+
+    const email =
+        emailInput.value.trim();
+
+    const location =
+        document.getElementById("location").value.trim();
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    const review =
+        document.getElementById("lsreview").value.trim();
+
+    const gender =
+        document.querySelector('input[name="gender"]:checked');
+
+    if (!gender) {
+
+        formStatus.textContent = "Please select your gender.";
+
+        formStatus.classList.add("error");
+
+        return;
+
+    }
+
+    /* REMEMBER EMAIL */
+
+    try {
+
+        if (rememberCheckbox.checked) {
+
+            localStorage.setItem("userEmail", email);
+
+        } else {
+
+            localStorage.removeItem("userEmail");
+
+        }
+
+    } catch (error) {
+
+        console.warn("Email preference could not be saved.");
+
+    }
+
+    /* FORM DATA */
+
+    const formData = {
+
+        firstName,
+        lastName,
+        email,
+        location,
+        phone,
+        gender: gender.value,
+        review,
+        submittedAt: new Date().toISOString()
+
+    };
+
+    console.log("Contact form information:", formData);
+
+    /* SUCCESS MESSAGE */
+
+    formStatus.textContent =
+        "Thank you, " + firstName +
+        "! Your information has passed browser validation. " +
+        "Please note that this form is not yet connected to a submission server.";
+
+    formStatus.classList.add("success");
+
+});
+
+/* =====================================
+   BACK TO TOP
+===================================== */
+
+const backTop = document.getElementById("backTop");
+
+if (backTop) {
+
+    window.addEventListener("scroll", function() {
+
+        backTop.classList.toggle(
+            "show",
+            window.scrollY > 400
+        );
+
+    });
+
+    backTop.addEventListener("click", function() {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+}
+
+/* =====================================
+   COPYRIGHT YEAR
+===================================== */
+
+document.querySelectorAll(".copyright-year").forEach(element => {
+
+    element.textContent = new Date().getFullYear();
+
+});
+
+</script>
+
+</body>
+</html>

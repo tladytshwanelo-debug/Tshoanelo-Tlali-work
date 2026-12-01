@@ -1,0 +1,2225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Services Offered | Kingdom of Lesotho</title>
+
+<meta name="description" content="Discover accommodation, hospitality, tourism, outdoor activities and visitor services in the Kingdom of Lesotho.">
+<meta name="keywords" content="Lesotho tourism, accommodation, hospitality, Lesotho activities, tourism services">
+<meta name="theme-color" content="#10223e">
+
+<style>
+
+/* =========================================
+   GLOBAL SETTINGS
+========================================= */
+
+:root {
+    --green: #087c4c;
+    --green-dark: #06643e;
+    --green-light: #d9f1e6;
+
+    --navy: #10223e;
+    --navy-light: #193253;
+
+    --background: #f1f1f3;
+    --card-background: #ffffff;
+    --navbar-background: #ffffff;
+
+    --text: #293043;
+    --heading: #076b43;
+    --muted: #606779;
+    --border: #d5d5dc;
+
+    --card-shadow: 0 7px 22px rgba(0,0,0,.09);
+
+    --footer-background: #101d32;
+    --footer-text: #ffffff;
+
+    --wave-background: #f1f1f3;
+}
+
+body.dark-mode {
+    --background: #171c27;
+    --card-background: #222b3a;
+    --navbar-background: #101d32;
+
+    --text: #e4e9f1;
+    --heading: #5dd39e;
+    --muted: #b6c0ce;
+    --border: #3b4658;
+
+    --card-shadow: 0 7px 24px rgba(0,0,0,.28);
+
+    --wave-background: #171c27;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    overflow-x: clip;
+    min-width: 320px;
+    transition: background .3s, color .3s;
+}
+
+img,
+svg {
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark-mode .navbar {
+    background: var(--navbar-background);
+}
+
+body.dark-mode .brand-name,
+body.dark-mode .nav-link {
+    color: #ffffff;
+}
+
+body.dark-mode .nav-link:hover,
+body.dark-mode .nav-link.active {
+    color: #5dd39e;
+}
+
+body.dark-mode .service-section {
+    background: var(--background);
+}
+
+body.dark-mode .service-card {
+    background: var(--card-background);
+}
+
+body.dark-mode .service-content h2 {
+    color: var(--heading);
+}
+
+body.dark-mode .service-content p {
+    color: var(--text);
+}
+
+body.dark-mode .service-icon-area {
+    border-color: var(--border);
+}
+
+body.dark-mode .service-icon-circle {
+    background: #173d32;
+}
+
+body.dark-mode .theme-btn {
+    color: white;
+    border-color: #087c4c;
+}
+
+body.dark-mode .hero-wave .wave-background {
+    fill: var(--wave-background);
+}
+
+body.dark-mode footer {
+    background: var(--footer-background);
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 78px;
+    padding: 10px 4%;
+
+    background: var(--navbar-background);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    position: relative;
+    z-index: 1000;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+
+    transition: background .3s;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    flex-shrink: 0;
+}
+
+.logo {
+    width: 78px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.brand-name {
+    font-size: clamp(20px, 2vw, 23px);
+    font-weight: 700;
+    color: #15233b;
+}
+
+/* NAV LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(15px, 2.5vw, 35px);
+}
+
+.nav-link {
+    color: #17243a;
+    font-size: 16px;
+
+    padding: 20px 5px;
+
+    position: relative;
+    white-space: nowrap;
+
+    transition: .3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--green);
+}
+
+.nav-link.active::after {
+    content: "";
+
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: var(--green);
+    border-radius: 5px;
+}
+
+/* =========================================
+   THEME BUTTON
+========================================= */
+
+.theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 9px 15px;
+
+    border: 2px solid #e5e5e5;
+    border-radius: 30px;
+
+    background: transparent;
+    color: #17243a;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition: .3s;
+}
+
+.theme-btn:hover {
+    border-color: var(--green);
+    transform: translateY(-1px);
+}
+
+.theme-icon {
+    font-size: 19px;
+}
+
+/* MOBILE MENU BUTTON */
+
+.menu-toggle {
+    display: none;
+
+    background: transparent;
+    border: none;
+
+    color: var(--green);
+
+    font-size: 27px;
+
+    cursor: pointer;
+
+    padding: 8px;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero-section {
+    width: 100%;
+    min-height: 250px;
+
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        #10223e,
+        #142b4e
+    );
+
+    color: white;
+
+    text-align: center;
+
+    padding: 35px 20px 75px;
+}
+
+/* BACKGROUND SHAPES */
+
+.hero-section::before {
+    content: "";
+
+    position: absolute;
+
+    width: 650px;
+    height: 280px;
+
+    left: -180px;
+    top: 100px;
+
+    background: rgba(46,74,117,.20);
+
+    border-radius: 50%;
+    transform: rotate(15deg);
+}
+
+.hero-section::after {
+    content: "";
+
+    position: absolute;
+
+    width: 650px;
+    height: 280px;
+
+    right: -200px;
+    top: 30px;
+
+    background: rgba(44,73,116,.20);
+
+    border-radius: 50%;
+    transform: rotate(-20deg);
+}
+
+/* HERO CONTENT */
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+
+    width: 100%;
+    max-width: 900px;
+
+    margin: auto;
+}
+
+.hero-content h1 {
+    font-size: clamp(30px, 5vw, 60px);
+    font-weight: 800;
+
+    line-height: 1.15;
+
+    margin-bottom: 12px;
+
+    letter-spacing: -1px;
+
+    overflow-wrap: anywhere;
+}
+
+.hero-content p {
+    max-width: 760px;
+
+    margin: auto;
+
+    font-size: clamp(15px, 2vw, 23px);
+
+    line-height: 1.5;
+}
+
+/* BREADCRUMB */
+
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    margin-top: 20px;
+
+    position: relative;
+    z-index: 5;
+}
+
+.breadcrumb a {
+    color: white;
+    font-size: 15px;
+
+    transition: .3s;
+}
+
+.breadcrumb a:hover {
+    color: #54d69b;
+}
+
+.breadcrumb span {
+    width: 1px;
+    height: 20px;
+
+    background: rgba(255,255,255,.7);
+}
+
+/* =========================================
+   GREEN CURVED WAVE
+========================================= */
+
+.hero-wave {
+    position: absolute;
+
+    bottom: -1px;
+    left: 0;
+
+    width: 100%;
+    height: 55px;
+
+    z-index: 3;
+}
+
+.hero-wave svg {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+}
+
+/* =========================================
+   SERVICES SECTION
+========================================= */
+
+.service-section {
+    background: var(--background);
+
+    padding: 30px 20px 45px;
+
+    transition: background .3s;
+}
+
+.service-container {
+    width: 100%;
+    max-width: 900px;
+
+    margin: auto;
+}
+
+/* =========================================
+   SERVICE CARDS
+========================================= */
+
+.service-card {
+    width: 100%;
+    min-height: 200px;
+
+    background: var(--card-background);
+
+    border-radius: 17px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 25px 30px;
+
+    margin-bottom: 25px;
+
+    box-shadow: var(--card-shadow);
+
+    transition:
+        transform .3s,
+        box-shadow .3s,
+        background .3s;
+
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+.service-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.service-card:hover {
+    box-shadow: 0 12px 30px rgba(0,0,0,.13);
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   SERVICE ICON AREA
+========================================= */
+
+.service-icon-area {
+    width: 190px;
+    min-width: 190px;
+
+    min-height: 165px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-right: 2px solid var(--border);
+
+    margin-right: 35px;
+
+    transition: border .3s;
+}
+
+.service-icon-circle {
+    width: 125px;
+    height: 125px;
+
+    background: var(--green-light);
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    transition: .35s;
+}
+
+.service-card:hover .service-icon-circle {
+    transform: scale(1.06);
+}
+
+/* =========================================
+   BED ICON
+========================================= */
+
+.bed-icon {
+    position: relative;
+
+    width: 83px;
+    height: 48px;
+
+    border-left: 9px solid var(--green);
+    border-bottom: 8px solid var(--green);
+
+    border-radius: 3px;
+}
+
+.bed-icon::before {
+    content: "";
+
+    position: absolute;
+
+    width: 68px;
+    height: 17px;
+
+    left: 7px;
+    bottom: 0;
+
+    background: var(--green);
+
+    border-radius: 5px 8px 2px 2px;
+}
+
+.bed-icon::after {
+    content: "";
+
+    position: absolute;
+
+    width: 15px;
+    height: 15px;
+
+    left: 8px;
+    bottom: 22px;
+
+    background: var(--green);
+
+    border: 5px solid var(--green);
+
+    border-radius: 50%;
+}
+
+/* =========================================
+   HOSPITALITY ICON
+========================================= */
+
+.food-icon {
+    position: relative;
+
+    width: 90px;
+    height: 75px;
+}
+
+.food-dome {
+    position: absolute;
+
+    width: 80px;
+    height: 47px;
+
+    left: 5px;
+    bottom: 17px;
+
+    background: var(--green);
+
+    border-radius: 80px 80px 0 0;
+}
+
+.food-dome::before {
+    content: "";
+
+    position: absolute;
+
+    width: 10px;
+    height: 12px;
+
+    left: 35px;
+    top: -15px;
+
+    background: var(--green);
+
+    border-radius: 50%;
+}
+
+.food-dome::after {
+    content: "";
+
+    position: absolute;
+
+    width: 4px;
+    height: 12px;
+
+    left: 38px;
+    top: -8px;
+
+    background: var(--green);
+}
+
+.food-plate {
+    position: absolute;
+
+    width: 90px;
+    height: 8px;
+
+    left: 0;
+    bottom: 7px;
+
+    background: var(--green);
+
+    border-radius: 10px;
+}
+
+/* =========================================
+   MOUNTAIN ICON
+========================================= */
+
+.mountain-icon {
+    font-size: 70px;
+    font-weight: bold;
+    color: var(--green);
+}
+
+/* =========================================
+   SAFETY ICON
+========================================= */
+
+.shield-icon {
+    width: 65px;
+    height: 75px;
+
+    background: var(--green);
+
+    clip-path: polygon(
+        50% 0,
+        100% 20%,
+        90% 75%,
+        50% 100%,
+        10% 75%,
+        0 20%
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+/* =========================================
+   SERVICE CONTENT
+========================================= */
+
+.service-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.service-content h2 {
+    font-size: clamp(22px, 2.5vw, 29px);
+    font-weight: 700;
+
+    color: var(--heading);
+
+    margin-bottom: 10px;
+
+    line-height: 1.25;
+}
+
+.service-content p {
+    font-size: 17px;
+    line-height: 1.65;
+
+    color: var(--text);
+
+    margin-bottom: 15px;
+
+    max-width: 540px;
+
+    overflow-wrap: break-word;
+}
+
+/* =========================================
+   LEARN MORE BUTTON
+========================================= */
+
+.learn-more-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-width: 165px;
+
+    padding: 12px 20px;
+
+    background: var(--green);
+    color: white;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: .3s;
+}
+
+.learn-more-btn:hover {
+    background: #055c38;
+    color: white;
+    transform: translateX(4px);
+}
+
+.arrow {
+    font-size: 22px;
+    line-height: 15px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    background: var(--footer-background);
+    color: white;
+}
+
+/* FOOTER TOP */
+
+.footer-top {
+    min-height: 75px;
+
+    padding: 15px 4%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid rgba(255,255,255,.12);
+
+    gap: 20px;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    flex-shrink: 0;
+}
+
+.footer-brand h3 {
+    font-size: 23px;
+}
+
+.footer-logo {
+    width: 78px;
+    height: 48px;
+}
+
+/* FOOTER LINKS */
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+}
+
+.footer-links a {
+    color: white;
+    font-size: 15px;
+    padding: 10px 5px;
+
+    transition: .3s;
+}
+
+.footer-links a:hover {
+    color: #54d69b;
+}
+
+.footer-links a.active {
+    border-bottom: 3px solid #54d69b;
+}
+
+/* FOOTER THEME BUTTON */
+
+.footer-theme {
+    color: white;
+    border-color: #087c4c;
+}
+
+/* FOOTER CONTENT */
+
+.footer-content {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 45px 25px 35px;
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 40px;
+}
+
+.footer-column {
+    min-width: 0;
+}
+
+.footer-column h3 {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.footer-column p {
+    color: #cbd5e1;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 12px;
+}
+
+.footer-column ul a {
+    color: #cbd5e1;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.footer-column ul a:hover {
+    color: #54d69b;
+    padding-left: 5px;
+}
+
+/* SOCIAL LINKS */
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255,255,255,.1);
+
+    border: 1px solid rgba(255,255,255,.2);
+
+    border-radius: 50%;
+
+    color: white;
+
+    transition: .3s;
+}
+
+.social-links a:hover {
+    background: var(--green);
+    transform: translateY(-4px);
+}
+
+/* FOOTER BOTTOM */
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.12);
+
+    padding: 20px 15px;
+
+    text-align: center;
+
+    color: #cbd5e1;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+/* =========================================
+   BACK TO TOP
+========================================= */
+
+.back-to-top {
+    position: fixed;
+
+    right: 20px;
+    bottom: 20px;
+
+    width: 46px;
+    height: 46px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: var(--green);
+    color: white;
+
+    font-size: 23px;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,.2);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(15px);
+
+    transition: .3s;
+
+    z-index: 999;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: var(--green-dark);
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        padding: 10px 3%;
+        gap: 12px;
+    }
+
+    .logo {
+        width: 65px;
+    }
+
+    .brand-name {
+        font-size: 21px;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+
+    .nav-link {
+        font-size: 14px;
+    }
+
+    .theme-btn {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .service-container {
+        max-width: 800px;
+    }
+
+    .service-card {
+        padding: 23px;
+    }
+
+    .service-icon-area {
+        width: 165px;
+        min-width: 165px;
+        margin-right: 25px;
+    }
+
+    .service-icon-circle {
+        width: 115px;
+        height: 115px;
+    }
+
+    .footer-top {
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
+    .footer-links {
+        gap: 12px;
+    }
+
+}
+
+/* =========================================
+   MOBILE NAVIGATION & LAYOUT
+========================================= */
+
+@media (max-width: 720px) {
+
+    .navbar {
+        min-height: 70px;
+
+        display: flex;
+        flex-wrap: wrap;
+
+        padding: 10px 16px;
+
+        gap: 10px;
+    }
+
+    .brand {
+        margin-right: auto;
+    }
+
+    .logo {
+        width: 60px;
+        height: 42px;
+    }
+
+    .brand-name {
+        font-size: 21px;
+    }
+
+    .menu-toggle {
+        display: block;
+        order: 2;
+    }
+
+    .theme-btn {
+        order: 3;
+        margin: 0;
+    }
+
+    /* MOBILE NAV DROPDOWN */
+
+    .nav-links {
+        display: none;
+
+        order: 4;
+
+        position: static;
+        transform: none;
+
+        width: 100%;
+
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+
+        gap: 0;
+
+        padding: 10px 0 5px;
+
+        border-top: 1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-link {
+        display: block;
+
+        width: 100%;
+
+        padding: 13px 12px;
+
+        font-size: 16px;
+
+        border-radius: 7px;
+    }
+
+    .nav-link:hover {
+        background: rgba(8,124,76,.08);
+    }
+
+    .nav-link.active::after {
+        bottom: 5px;
+        left: 12px;
+
+        width: 40px;
+    }
+
+    /* HERO */
+
+    .hero-section {
+        min-height: 245px;
+
+        padding: 30px 16px 70px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(28px, 7vw, 40px);
+        letter-spacing: -.5px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .breadcrumb {
+        gap: 10px;
+        margin-top: 18px;
+    }
+
+    .breadcrumb a {
+        font-size: 13px;
+    }
+
+    .breadcrumb span {
+        height: 15px;
+    }
+
+    .hero-wave {
+        height: 40px;
+    }
+
+    /* SERVICES */
+
+    .service-section {
+        padding: 22px 14px 30px;
+    }
+
+    .service-container {
+        max-width: 560px;
+    }
+
+    .service-card {
+        flex-direction: column;
+        text-align: center;
+
+        padding: 22px 18px;
+
+        min-height: auto;
+
+        margin-bottom: 20px;
+
+        border-radius: 15px;
+    }
+
+    .service-icon-area {
+        width: 100%;
+        min-width: 0;
+
+        min-height: 0;
+        height: 125px;
+
+        border-right: none;
+        border-bottom: 2px solid var(--border);
+
+        margin: 0 0 20px;
+        padding-bottom: 18px;
+    }
+
+    .service-icon-circle {
+        width: 105px;
+        height: 105px;
+    }
+
+    .service-content {
+        width: 100%;
+    }
+
+    .service-content h2 {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .service-content p {
+        font-size: 15px;
+        line-height: 1.7;
+
+        max-width: none;
+    }
+
+    .learn-more-btn {
+        min-width: 150px;
+        padding: 11px 20px;
+    }
+
+    /* FOOTER */
+
+    .footer-top {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        padding: 22px 15px;
+
+        gap: 18px;
+    }
+
+    .footer-brand {
+        justify-content: center;
+    }
+
+    .footer-links {
+        width: 100%;
+
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 8px 15px;
+    }
+
+    .footer-links a {
+        font-size: 14px;
+        padding: 8px 4px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+        text-align: center;
+
+        padding: 35px 20px;
+    }
+
+    .footer-column {
+        width: 100%;
+    }
+
+    .footer-column p {
+        max-width: 500px;
+        margin: auto;
+    }
+
+    .footer-column ul {
+        padding: 0;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+
+    .back-to-top {
+        right: 15px;
+        bottom: 15px;
+
+        width: 43px;
+        height: 43px;
+    }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 9px 12px;
+        gap: 7px;
+    }
+
+    .logo {
+        width: 50px;
+        height: 38px;
+    }
+
+    .brand {
+        gap: 7px;
+    }
+
+    .brand-name {
+        font-size: 19px;
+    }
+
+    .menu-toggle {
+        font-size: 24px;
+        padding: 6px;
+    }
+
+    .theme-btn {
+        padding: 7px 10px;
+        gap: 5px;
+        font-size: 12px;
+    }
+
+    .theme-icon {
+        font-size: 16px;
+    }
+
+    .hero-section {
+        min-height: 230px;
+        padding: 28px 12px 60px;
+    }
+
+    .hero-content h1 {
+        font-size: 29px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .breadcrumb {
+        gap: 8px;
+    }
+
+    .breadcrumb a {
+        font-size: 12px;
+    }
+
+    .service-section {
+        padding: 18px 10px 25px;
+    }
+
+    .service-card {
+        padding: 20px 15px;
+    }
+
+    .service-content h2 {
+        font-size: 22px;
+    }
+
+    .service-content p {
+        font-size: 14px;
+    }
+
+    .service-icon-circle {
+        width: 95px;
+        height: 95px;
+    }
+
+    .bed-icon {
+        transform: scale(.85);
+    }
+
+    .food-icon {
+        transform: scale(.85);
+    }
+
+    .mountain-icon {
+        font-size: 60px;
+    }
+
+    .shield-icon {
+        transform: scale(.85);
+    }
+
+    .footer-brand h3 {
+        font-size: 20px;
+    }
+
+    .footer-logo {
+        width: 60px;
+        height: 42px;
+    }
+
+    .footer-bottom {
+        padding: 17px 12px;
+        font-size: 12px;
+    }
+
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+
+    .brand-name {
+        font-size: 17px;
+    }
+
+    .logo {
+        width: 44px;
+    }
+
+    .theme-btn {
+        padding: 6px 8px;
+    }
+
+    .hero-content h1 {
+        font-size: 26px;
+    }
+
+    .breadcrumb {
+        gap: 6px;
+    }
+
+    .breadcrumb a {
+        font-size: 11px;
+    }
+
+    .service-card {
+        padding: 18px 12px;
+    }
+
+    .service-content h2 {
+        font-size: 20px;
+    }
+
+    .learn-more-btn {
+        min-width: 135px;
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+
+}
+
+/* =========================================
+   ACCESSIBILITY / REDUCED MOTION
+========================================= */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #54d69b;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================================
+     NAVIGATION
+========================================= -->
+
+<nav class="navbar">
+
+    <a href="index.html" class="brand">
+
+        <svg class="logo" viewBox="0 0 100 55" aria-hidden="true">
+
+            <path d="M5 45 L35 7 L65 45 H49 L35 27 L21 45 Z"
+                  fill="#39A878"/>
+
+            <path d="M32 45 L65 5 L98 45 H80 L65 26 L49 45 Z"
+                  fill="#152C4C"/>
+
+        </svg>
+
+        <span class="brand-name">Lesotho</span>
+
+    </a>
+
+    <button class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="navLinks">
+
+        ☰
+
+    </button>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="index.html" class="nav-link">Home</a>
+
+        <a href="about.html" class="nav-link">About</a>
+
+        <a href="contact.html" class="nav-link">Contact</a>
+
+        <a href="gallery.html" class="nav-link">Gallery</a>
+
+    </div>
+
+    <button class="theme-btn"
+            id="themeToggle"
+            aria-label="Switch theme">
+
+        <span class="theme-icon" id="themeIcon">☀️</span>
+
+        <span id="themeText">Light</span>
+
+    </button>
+
+</nav>
+
+
+<!-- =========================================
+     HERO SECTION
+========================================= -->
+
+<header class="hero-section">
+
+    <div class="hero-content">
+
+        <h1>SERVICES OFFERED</h1>
+
+        <p>
+            Explore the specialized solutions we offer to help your
+            business grow, innovate and thrive.
+        </p>
+
+        <div class="breadcrumb">
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+             <a href="services.html">Services</a>
+
+            <a href="contact.html">Contact</a>
+
+            <a href="gallery.html">Gallery</a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-wave">
+
+        <svg viewBox="0 0 1440 100"
+             preserveAspectRatio="none"
+             aria-hidden="true">
+
+            <path
+                d="M0,35 C170,-20 280,10 450,50 C700,110 900,100 1100,65 C1250,40 1350,25 1440,0 L1440,100 L0,100 Z"
+                fill="#087c4c"/>
+
+            <path
+                class="wave-background"
+                d="M0,65 C170,5 300,35 480,65 C720,115 950,100 1150,60 C1300,30 1370,20 1440,5 L1440,100 L0,100 Z"
+                fill="#f1f1f3"/>
+
+        </svg>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================
+     SERVICES
+========================================= -->
+
+<main class="service-section">
+
+    <div class="service-container">
+
+        <!-- ACCOMMODATION -->
+
+        <article class="service-card">
+
+            <div class="service-icon-area">
+
+                <div class="service-icon-circle">
+
+                    <div class="bed-icon"></div>
+
+                </div>
+
+            </div>
+
+            <div class="service-content">
+
+                <h2>Accommodations</h2>
+
+                <p>
+                    We provide comfortable accommodation for tourists
+                    and visitors. Our aim is to make every guest feel
+                    welcome during their stay in Lesotho.
+                </p>
+
+                <a href="contact.html" class="learn-more-btn">
+
+                    Learn More
+
+                    <span class="arrow">→</span>
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- HOSPITALITY -->
+
+        <article class="service-card">
+
+            <div class="service-icon-area">
+
+                <div class="service-icon-circle">
+
+                    <div class="food-icon">
+
+                        <div class="food-dome"></div>
+
+                        <div class="food-plate"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="service-content">
+
+                <h2>Hospitality Services</h2>
+
+                <p>
+                    Enjoy our dining experiences, food and beverages
+                    prepared with care.
+                </p>
+
+                <a href="contact.html" class="learn-more-btn">
+
+                    Learn More
+
+                    <span class="arrow">→</span>
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- FUN ACTIVITIES -->
+
+        <article class="service-card">
+
+            <div class="service-icon-area">
+
+                <div class="service-icon-circle">
+
+                    <div class="mountain-icon">⌃</div>
+
+                </div>
+
+            </div>
+
+            <div class="service-content">
+
+                <h2>Fun Activities</h2>
+
+                <p>
+                    Discover exciting outdoor activities, recreational
+                    experiences and mountain adventures for families,
+                    friends and tourists visiting Lesotho.
+                </p>
+
+                <a href="contact.html" class="learn-more-btn">
+
+                    Learn More
+
+                    <span class="arrow">→</span>
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- SAFETY -->
+
+        <article class="service-card">
+
+            <div class="service-icon-area">
+
+                <div class="service-icon-circle">
+
+                    <div class="shield-icon">✓</div>
+
+                </div>
+
+            </div>
+
+            <div class="service-content">
+
+                <h2>Safety</h2>
+
+                <p>
+                    We prioritize the safety of our visitors.
+                    We encourage safe travelling and provide
+                    helpful information to make your stay enjoyable.
+                </p>
+
+                <a href="contact.html" class="learn-more-btn">
+
+                    Learn More
+
+                    <span class="arrow">→</span>
+
+                </a>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</main>
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    <!-- FOOTER NAVIGATION -->
+
+    <div class="footer-top">
+
+        <a href="index.html" class="footer-brand">
+
+            <svg class="footer-logo" viewBox="0 0 100 55" aria-hidden="true">
+
+                <path d="M5 45 L35 7 L65 45 H49 L35 27 L21 45 Z"
+                      fill="#39A878"/>
+
+                <path d="M32 45 L65 5 L98 45 H80 L65 26 L49 45 Z"
+                      fill="#ffffff"/>
+
+            </svg>
+
+            <h3>Lesotho</h3>
+
+        </a>
+
+        <div class="footer-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+            <a href="contact.html">Contact</a>
+
+            <a href="gallery.html">Gallery</a>
+
+        </div>
+
+        <button class="theme-btn footer-theme"
+                id="footerThemeToggle"
+                aria-label="Switch theme">
+
+            <span id="footerThemeIcon">☀️</span>
+
+            <span id="footerThemeText">Light</span>
+
+        </button>
+
+    </div>
+
+
+    <!-- FOOTER INFORMATION -->
+
+    <div class="footer-content">
+
+        <div class="footer-column">
+
+            <h3>Kingdom of Lesotho</h3>
+
+            <p>
+                Discover the beauty, culture and hospitality
+                of the Mountain Kingdom. Explore our destinations,
+                accommodation and tourism experiences.
+            </p>
+
+            <div class="social-links">
+
+                <a href="#" aria-label="Facebook">f</a>
+
+                <a href="#" aria-label="Instagram">◎</a>
+
+                <a href="#" aria-label="YouTube">▶</a>
+
+                <a href="#" aria-label="X">𝕏</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <ul>
+
+                <li><a href="index.html">Home</a></li>
+
+                <li><a href="about.html">About Us</a></li>
+
+                <li><a href="gallery.html">Gallery</a></li>
+
+                <li><a href="contact.html">Contact Us</a></li>
+
+                <li><a href="services.html">Our Services</a></li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Our Services</h3>
+
+            <ul>
+
+                <li><a href="contact.html">Accommodation</a></li>
+
+                <li><a href="contact.html">Hospitality</a></li>
+
+                <li><a href="contact.html">Fun Activities</a></li>
+
+                <li><a href="contact.html">Visitor Safety</a></li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- COPYRIGHT -->
+
+    <div class="footer-bottom">
+
+         <p>
+            © <span class="copyright-year"></span>
+            Kingdom of Lesotho. All Rights Reserved.
+        </p>
+
+        <p>
+            Discover the Beauty of the Mountain Kingdom.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================================
+     BACK TO TOP
+========================================= -->
+
+<button class="back-to-top"
+        id="backToTop"
+        aria-label="Back to top">
+
+    ↑
+
+</button>
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script>
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+function closeMenu() {
+
+    navLinks.classList.remove("open");
+
+    menuToggle.textContent = "☰";
+
+    menuToggle.setAttribute("aria-expanded", "false");
+
+    menuToggle.setAttribute("aria-label", "Open navigation");
+
+}
+
+menuToggle.addEventListener("click", function() {
+
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+    );
+
+});
+
+/* CLOSE MENU WHEN LINK IS CLICKED */
+
+document.querySelectorAll(".nav-link").forEach(link => {
+
+    link.addEventListener("click", closeMenu);
+
+});
+
+/* CLOSE MENU WHEN CLICKING OUTSIDE */
+
+document.addEventListener("click", function(event) {
+
+    if (
+        !navLinks.contains(event.target) &&
+        !menuToggle.contains(event.target)
+    ) {
+
+        closeMenu();
+
+    }
+
+});
+
+/* RESET MENU WHEN RESIZING TO DESKTOP */
+
+window.addEventListener("resize", function() {
+
+    if (window.innerWidth > 720) {
+
+        closeMenu();
+
+    }
+
+});
+
+
+/* =========================================
+   LIGHT / DARK MODE
+========================================= */
+
+const themeToggle = document.getElementById("themeToggle");
+
+const footerThemeToggle =
+    document.getElementById("footerThemeToggle");
+
+const themeIcon = document.getElementById("themeIcon");
+
+const themeText = document.getElementById("themeText");
+
+const footerThemeIcon =
+    document.getElementById("footerThemeIcon");
+
+const footerThemeText =
+    document.getElementById("footerThemeText");
+
+function updateTheme(dark) {
+
+    document.body.classList.toggle("dark-mode", dark);
+
+    const theme = dark ? "dark" : "light";
+
+    try {
+
+        localStorage.setItem("lesothoTheme", theme);
+
+    } catch (error) {
+
+        console.warn("Theme preference could not be saved.");
+
+    }
+
+    const icon = dark ? "🌙" : "☀️";
+
+    const text = dark ? "Dark" : "Light";
+
+    themeIcon.textContent = icon;
+    themeText.textContent = text;
+
+    footerThemeIcon.textContent = icon;
+    footerThemeText.textContent = text;
+
+    themeToggle.setAttribute(
+        "aria-label",
+        dark ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+    footerThemeToggle.setAttribute(
+        "aria-label",
+        dark ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+    document.querySelector('meta[name="theme-color"]')
+        .setAttribute(
+            "content",
+            dark ? "#171c27" : "#10223e"
+        );
+
+}
+
+/* THEME TOGGLE */
+
+function toggleTheme() {
+
+    const dark = !document.body.classList.contains("dark-mode");
+
+    updateTheme(dark);
+
+}
+
+themeToggle.addEventListener("click", toggleTheme);
+
+footerThemeToggle.addEventListener("click", toggleTheme);
+
+
+/* LOAD SAVED THEME */
+
+let savedTheme = null;
+
+try {
+
+    savedTheme = localStorage.getItem("lesothoTheme");
+
+} catch (error) {
+
+    savedTheme = null;
+
+}
+
+if (savedTheme === "dark") {
+
+    updateTheme(true);
+
+} else if (savedTheme === "light") {
+
+    updateTheme(false);
+
+} else {
+
+    const systemDark = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+    ).matches;
+
+    updateTheme(systemDark);
+
+}
+
+
+/* =========================================
+   ACTIVE NAVIGATION
+========================================= */
+
+const currentPage =
+    window.location.pathname.split("/").pop() || "index.html";
+
+document.querySelectorAll(".nav-link, .footer-links a").forEach(link => {
+
+    const linkPage = link.getAttribute("href");
+
+    if (linkPage === currentPage) {
+
+        link.classList.add("active");
+
+    }
+
+});
+
+
+/* =========================================
+   SERVICE CARD ANIMATIONS
+========================================= */
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(function(entries) {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+
+        threshold: 0.08
+
+    });
+
+    document.querySelectorAll(".service-card").forEach(card => {
+
+        observer.observe(card);
+
+    });
+
+} else {
+
+    document.querySelectorAll(".service-card").forEach(card => {
+
+        card.classList.add("visible");
+
+    });
+
+}
+
+
+/* =========================================
+   BACK TO TOP
+========================================= */
+
+const backToTop = document.getElementById("backToTop");
+
+function handleScroll() {
+
+    if (window.scrollY > 350) {
+
+        backToTop.classList.add("show");
+
+    } else {
+
+        backToTop.classList.remove("show");
+
+    }
+
+}
+
+window.addEventListener("scroll", handleScroll, { passive: true });
+
+handleScroll();
+
+backToTop.addEventListener("click", function() {
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+});
+
+
+/* =========================================
+   AUTOMATIC COPYRIGHT YEAR
+========================================= */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
